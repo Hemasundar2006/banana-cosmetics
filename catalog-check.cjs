@@ -1,0 +1,32 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome'})
+try{
+for(const width of [1280,390]){
+const p=await browser.newPage({viewport:{width,height:width===390?844:800},deviceScaleFactor:.5})
+p.setDefaultTimeout(4500)
+p.on('pageerror',console.error)
+await p.goto(require('url').pathToFileURL(process.cwd()+'/Banana Preview.html').href+'#next')
+await p.waitForFunction(()=>[...document.querySelectorAll('.art img')].every(i=>i.naturalWidth))
+await p.screenshot({path:'shop'+width+'.jpg'})
+await p.click('.product img')
+await p.waitForSelector('#productPage')
+await p.screenshot({path:'detail'+width+'.jpg'})
+await p.click('#saveDetail')
+await p.click('#plus')
+await p.click('#addUnits')
+assert.equal(await p.innerText('#bagCount'),'2')
+await p.keyboard.press('Escape')
+await p.click('.back')
+await p.waitForSelector('#next')
+assert.equal(await p.getAttribute('#save','aria-pressed'),'true')
+await p.click('.product h3')
+await p.waitForSelector('#productPage')
+await p.goBack()
+await p.waitForSelector('#next')
+console.log(width,await p.evaluate(()=>document.body.scrollWidth))
+await p.close()
+}
+}finally{await browser.close()}
+})()

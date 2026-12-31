@@ -1,0 +1,31 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+Object.assign(process.env,{PORT:'43819',DB_PATH:':memory:',ENABLE_PAYMENTS:'no'})
+;(async()=>{
+ await import('./server.mjs')
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+ const p=await browser.newPage()
+ p.setDefaultTimeout(4000)
+ p.on('pageerror',console.error)
+ await p.goto('http://127.0.0.1:43819')
+ const click=id=>p.click('#'+id)
+ const auth=async()=>{
+  await p.fill('#auth input[type=email]','sample@example.com')
+  await p.fill('#auth input[type=password]','Sample-example-020')
+  await click('auth button')
+  await p.waitForSelector('#identity')
+ }
+ await click('register');await auth()
+ await p.reload();await p.waitForFunction(()=>document.querySelector('#account span').innerText==='My account')
+ await click('account');await click('logout')
+ await p.waitForSelector('#register')
+ await click('account');await auth()
+ await p.keyboard.press('Escape')
+ await click('save');await p.reload();await click('wish');await click('addWish')
+ assert.equal(await p.innerText('#bagCount'),'1')
+ await p.keyboard.press('Escape');await click('wish');await click('removeWish')
+ await p.waitForSelector('#explore')
+ console.log('Registration, session, logout, login, wishlist persistence, cart and removal passed')
+ }finally{await browser.close()}
+})().then(()=>process.exit(0),err=>{console.error(err);process.exit(1)})

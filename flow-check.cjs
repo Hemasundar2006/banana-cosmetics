@@ -1,0 +1,31 @@
+const {chromium}=require('playwright')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{await Promise.all([[1280,720],[390,844]].map(async ([width,height])=>{
+ const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:.35})
+ p.on('pageerror',e=>console.error(e))
+ await p.goto(width===1280&&process.argv[2]?process.argv[2]:require('url').pathToFileURL(process.cwd()+'/Banana Preview.html').href)
+ for(let t of [0,1,2,3.26,4,5,5.43,5.68,6,7,8,0]){
+ await p.evaluate(t=>{scrollTo(0,t*span/6);time=Math.min(6,t);sync()},t)
+ await p.waitForTimeout(90)
+ await p.screenshot({path:'flow'+width+'-'+t+'.jpg'})
+ }
+ console.log(width,await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('h1').innerText]))
+ await p.click('#shop',{timeout:1500})
+ console.log(await p.innerText('#items'))
+ await p.keyboard.press('Escape')
+ await p.evaluate(()=>{scrollTo(0,5*span/6);time=5;sync()})
+ await p.click('#hot',{timeout:2000})
+ await p.waitForTimeout(930)
+ await p.screenshot({path:'flow'+width+'-tap.jpg'})
+ await p.waitForTimeout(1300)
+ console.log('after tap',await p.innerText('h1'))
+ await p.emulateMedia({reducedMotion:'reduce'})
+ await p.waitForFunction(()=>motion.matches)
+ await p.evaluate(()=>travel(5))
+ await p.waitForFunction(()=>goal>4.98&&goal<5.02&&!hot.hidden)
+ await p.click('#hot',{timeout:2000})
+ await p.waitForTimeout(150)
+ console.log(await p.innerText('h1'))
+ }))}finally{await browser.close()}
+})()

@@ -1,0 +1,1 @@
+{"name":"banana","private":true,"scripts":{"start":"node server.mjs"},"dependencies":{"nodemailer":"^11.4.1","playwright":"^1.66.1","three":"^0.188.0"}}

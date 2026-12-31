@@ -1,0 +1,188 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Banana Cosmetics — Spiral Moisturizer</title>
+<link rel=icon href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px Arial,sans-serif;color:#fff9ed;background:#140e07}
+button,a{cursor:pointer;font:600 14px Arial;color:inherit;text-decoration:none;background:none;border:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+button:hover,a:hover{opacity:.8}
+header,nav,.row,footer,.controls,.actions{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+header{position:fixed;z-index:3;top:0;width:100%;padding:1.6vh 5vw;background:linear-gradient(#110a0477,transparent)}
+header nav{background:#160e09aa;backdrop-filter:blur(14px);border:1px solid #fff3;border-radius:40px;padding:0 24px}
+.logo{font:bold 36px Arial;letter-spacing:-3px;gap:4px}
+sup{color:#ffd550;font:18px Georgia;align-self:flex-start}
+#bag,.cta{background:#ffda58;color:#201405;border-radius:40px;padding:0 22px}
+#bag{background:#fff9ef}
+main{height:940svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#100a04}
+canvas,.stage:after{position:absolute;width:100%;height:100%;inset:0}
+.stage:after{content:"";background:linear-gradient(90deg,#0b0604aa,transparent 55%),linear-gradient(transparent 78%,#10080388);pointer-events:none}
+.copy,.controls{position:absolute;z-index:1;left:6%}
+.copy{top:51%;transform:translateY(-50%);width:42%}
+small,.controls span{font:600 11px Arial;letter-spacing:.18em;text-transform:uppercase}
+small{color:#ffda68}
+small:before{content:"";display:inline-block;background:currentColor;width:32px;height:1px;vertical-align:middle;margin-right:14px}
+h1,h2{font:normal min(6.9vw,12svh)/.99 Georgia;letter-spacing:-.06em;margin:.22em 0}
+em{color:#ffda68}
+p{font-size:clamp(16px,1.28vw,21px);line-height:1.55;max-width:22em;color:#fff8e6de;margin:1.3em 0 1.7em}
+.actions{justify-content:flex-start;gap:18px}
+.cta{min-height:50px;gap:26px}
+.cta:after{content:"↗";font-size:19px}
+.controls{bottom:4%;right:6%}
+.track{flex:1;height:2px;background:#fff4}
+.track i{display:block;background:#ffda58;height:100%;transform-origin:left}
+.controls button,dialog .row button{border:1px solid #ffffff70;border-radius:50%;width:44px;font-size:20px}
+button:disabled{opacity:.4}
+#hot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:60px;height:60px;border:2px solid white;border-radius:50%;background:#29180355;font-size:25px}
+[hidden]{display:none!important}
+#next{background:#fff7e7;color:#281b0d;padding:100px 6% 7vw}
+#next small,#next em{color:#915312}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.art{aspect-ratio:4/5;overflow:hidden;background:#f3e3c6;border-radius:18px;position:relative}
+.art span{position:absolute;right:6%;top:6%;background:#ffdc52;color:#211404;border-radius:30px;padding:9px 13px;font:bold 12px Arial;transform:rotate(6deg)}
+h3{font:normal 25px Georgia;margin:18px 0}
+footer{padding:5% 6%;flex-wrap:wrap}
+dialog{color:#271906;background:#fff7e7;border:0;border-radius:22px;width:min(440px,95vw);padding:26px}
+dialog p{color:inherit;font-size:15px;margin:12px 0}
+dialog .row button{border-color:#4224;min-width:40px;width:auto;font-size:15px;border-radius:22px;padding:8px}
+dialog::backdrop{background:#100804aa}
+input,textarea{font:16px Arial;width:100%;padding:11px;margin-bottom:9px;border:1px solid #dacbb9;border-radius:8px}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}nav a{font-size:12px}.logo{font-size:28px}}
+@media(max-aspect-ratio:1/1){
+canvas{top:7%;height:54%}
+.stage:after{background:linear-gradient(transparent 7%,#100a04 7%,transparent 12%,transparent 49%,#100a04 61%)}
+.copy{top:auto;bottom:11%;width:88%;transform:none}
+h1,h2{font-size:min(12vw,6.2svh)}
+p{font-size:15px;margin:10px 0 14px}
+.controls{bottom:1.6%;gap:12px}
+.cta{min-height:44px}
+}
+@media(max-width:640px){nav button{display:none}header nav{margin-left:auto;padding:0 14px}#bag{padding:0 14px}.grid{gap:20px 10px}h3{font-size:19px}.art span{font-size:11px;padding:6px 9px}.grid .cta{padding:0 12px;gap:9px}footer{font-size:12px}}
+@media(max-height:540px){.copy p{font-size:13px;margin:6px 0}.cta{min-height:40px}h1{font-size:9svh}.controls{bottom:0}}
+header{justify-content:flex-start;gap:4vw}
+#bag{margin-left:auto}
+header.dark{background:#160e09}
+@media(min-aspect-ratio:1/1) and (max-width:1150px){nav button:not(:last-of-type){display:none}}
+@media(max-width:640px){header{gap:10px}}
+@media(prefers-reduced-motion:no-preference){
+.copy{animation:enter .8s ease-out}
+@keyframes enter{from{opacity:0;translate:0 18px}}
+}
+
+.tools{margin-left:auto;display:flex;align-items:center;gap:6px;border-radius:40px;background:#190e08da;padding:4px 5px}
+.tools button,#save{gap:6px;min-width:40px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#save{position:absolute;top:10px;right:10px;background:#fff7e7;border-radius:50%;width:44px}
+#save[aria-pressed=true] svg,.saved svg{fill:#ec6244;stroke:#ec6244}
+#register{color:#ffdc65}
+#bag{padding:0 15px}
+#account svg{display:none}
+dialog h2{font-size:36px}
+dialog label{display:block;font-weight:bold;font-size:14px;margin:14px 0}
+dialog label input{margin:6px 0}
+@media(max-width:960px){header{gap:10px;padding:1vh 3vw}header nav{gap:6px;padding:0 12px}header nav button:not(:last-of-type){display:none}}
+@media(max-width:760px){#account span,#register{display:none}#account svg{display:block}.tools{gap:0}#bag{padding:0 10px}.tools button{padding:0 5px}header nav{margin:0}}
+@media(max-width:365px){header{gap:3px;padding:1vh 4px}.logo{font-size:24px}header nav{padding:0 8px}}
+
+footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px 20px;align-items:start;background:#1c1008;padding:5% 6% 2%}
+footer section{display:flex;align-items:flex-start;flex-direction:column}
+footer p{color:#e9cdab;margin:.8em 0;font-size:15px}
+footer section button,footer section a:not(.logo){padding:0;font-weight:400}
+footer .row{border-top:1px solid #fff3;padding-top:16px;grid-column:1/-1;color:#f5d7ae;font-size:13px}
+footer small{margin:12px 0}
+footer small:before{display:none}
+footer .logo{font-size:clamp(42px,6vw,88px);letter-spacing:-.08em}
+@media(max-width:680px){
+ footer{grid-template-columns:1fr 1fr;padding:34px 6% 18px;gap:18px}
+ footer section:first-child{grid-column:1/-1}
+ footer .row,footer .row a{font-size:12px}
+ header nav{backdrop-filter:none;background:#160e09e6}
+ #next{padding-top:80px}
+}
+
+.grid article{position:relative;min-width:0}
+.product{display:block}
+.art img,.productImage img{width:100%;height:100%;object-fit:cover;display:block}
+.art span{box-shadow:0 3px 8px #40240d24;border:1px solid #483313;letter-spacing:.02em}
+.grid h3{margin:18px 0 6px;font:normal clamp(21px,2vw,38px)/1.1 Georgia;letter-spacing:-.04em}
+.grid h3 span{float:right;font:18px Arial}
+.grid p,.info p{color:#685238;margin:0 0 18px;font-size:15px}
+.grid .cta{width:100%;justify-content:space-between;background:#25190c;color:#fff7e7}
+.product:hover{opacity:1}
+.product:hover h3{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.product img{transition:transform .55s}.product:hover img{transform:scale(1.045)}}
+#productPage{height:auto;min-height:100svh;padding:95px 6vw 7vw;background:#fff8ea;color:#26180e}
+#productPage small,#productPage em{color:#87500e}
+.productLayout{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;max-width:1300px;margin:18px auto}
+.productImage{border-radius:26px;overflow:hidden;aspect-ratio:4/5}
+.info h1{font-size:clamp(52px,5.6vw,96px);outline:none}
+.info p{max-width:32em;font-size:17px;margin:20px 0}
+.purchase,.stepper,#saveDetail{display:flex;align-items:center;gap:12px}
+.stepper{border:1px solid #c3af91;border-radius:50px;gap:5px;height:50px}
+.stepper button{width:42px;font-size:20px}
+.purchase .cta{flex:1;gap:10px}
+#saveDetail{margin:6px 0 20px;padding:0}
+details{border-top:1px solid #dfccb3}
+summary{padding:18px 0;cursor:pointer;font-weight:bold}
+details p{margin-top:0!important}
+.demo{text-decoration:underline;text-underline-offset:4px;padding:0}
+@media(max-width:760px){
+ .productLayout{display:block;margin:8px 0}
+ #productPage{padding-top:68px}
+ .productImage{height:46svh;width:100%;margin-bottom:24px}
+ .productImage img{object-fit:contain;background:#f6e9ca}
+ .info h1{font-size:11vw}
+ .info p{font-size:15px;margin:14px 0}
+ .purchase .cta{padding:0 10px}
+ .grid h3{font-size:20px;margin-top:12px}
+ .grid p{font-size:13px;margin-bottom:12px}
+ .art span{top:9px;right:8px}
+ #save{top:5px;right:5px}
+}
+</style>
+<header><a class=logo href="#top">banana<sup>✳</sup></a><nav><button data-time="1">Our story</button><button data-time="2">Formula</button><button data-time="5">Try the pump</button><a href="#next">Shop</a></nav><div class=tools>
+<button id=account aria-label="Sign in or register"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg><span>Sign in</span></button>
+<button id=register>Register</button>
+<button id=wish title="Wishlist" aria-label="Wishlist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg><b id=wishCount hidden>1</b></button>
+<button id=bag title="Cart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><b id=bagCount>0</b></button></div></header>
+<main id=top><div class=stage>
+<canvas aria-label="The journey of Spiral Moisturizer"></canvas>
+<div class=copy><small id=label></small><h1></h1><p id=detail></p><div class=actions><button class=cta id=shop>Add to bag</button><button id=more>Our story ↓</button></div></div>
+<button id=hot hidden aria-label="Press pump">↓</button>
+<div class=controls><span id=count></span><div class=track><i></i></div><span>07</span><button id=prev aria-label="Previous scene">↑</button><button id=forward aria-label="Next scene">↓</button></div>
+</div></main>
+<section id=next>
+<small>Banana Cosmetics · Skincare</small><h2>The <em>collection.</em></h2>
+<div class=grid>
+<article><a class=product href="#spiral-moisturizer"><div class=art><img src="shop-spiral.png" alt="Yellow and white spiral gel cream in a clear pump bottle" loading=lazy decoding=async></div><h3>Spiral Moisturizer <span>↗</span></h3></a><button id=save aria-label="Save Spiral Moisturizer to wishlist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg></button>
+<p>Banana-scented gel cream</p><button class=cta id=buy>Add to bag</button></article>
+<article><div class=art><img loading=lazy decoding=async src="shop-wash.png" alt="Face Wash"><span>Coming soon</span></div><h3>Face Wash</h3><p>Daily cleanser</p></article>
+<article><div class=art><img loading=lazy decoding=async src="shop-serum.png" alt="Serum"><span>Coming soon</span></div><h3>Serum</h3><p>Facial serum</p></article>
+<article><div class=art><img loading=lazy decoding=async src="shop-mystery.png" alt="Mystery Drop"><span>Coming soon</span></div><h3>Mystery Drop</h3><p>A surprise for your shelf</p></article>
+</div></section>
+<main id=productPage hidden>
+<a href="#next" class=back>← &nbsp; Back to collection</a>
+<div class=productLayout>
+<div class=productImage><img id=largePhoto alt="Spiral Moisturizer with a yellow pump"></div>
+<div class=info><small>Banana Cosmetics · Gel cream</small>
+<h1 tabindex="-1">Spiral <em>Moisturizer</em></h1>
+<p>Two colours, one formula. A single press brings the yellow and white ribbons together in a soft gel cream with the scent of ripe banana.</p>
+<div class=purchase><div class=stepper><button id=less aria-label="Decrease quantity">−</button><output id=units>1</output><button id=plus aria-label="Increase quantity">+</button></div>
+<button class=cta id=addUnits>Add to bag</button></div>
+<button id=saveDetail><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg><span>Save to wishlist</span></button>
+<details open><summary>Texture &amp; scent</summary><p>A silky swirl that spreads into a thin layer, inspired by the softness and scent of banana pulp.</p></details>
+<details><summary>The story behind the spiral</summary><p>Our inspiration comes from stories of royal beauty rituals that used mashed banana as a face mask. The clear pump bottle shows our modern twist on that ritual.</p></details>
+<button data-time="5" class=demo>See the pump in action ↗</button>
+</div></div></main>
+<footer>
+<section><a class=logo href="#top">banana<sup>✳</sup></a><p>Banana-inspired skincare from Kolkata, India.</p></section>
+<section><small>Explore</small><a href="#next">Shop collection</a><button data-time="1">Our story</button><button data-time="5">Try the pump</button></section>
+<section><small>Your store</small><button onclick="document.querySelector('#account').click()">My account</button><button onclick="document.querySelector('#wish').click()">Wishlist</button><button onclick="document.querySelector('#bag').click()">Shopping cart</button></section>
+<div class=row><span>© Banana Cosmetics</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<dialog><div class=row><h2 style="font-size:36px">Your bag</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><div id=items></div><form hidden><input required name=name placeholder="Full name"><input type=email required name=email placeholder="Email"><input required name=phone pattern="[6-9][0-9]{9}" placeholder="Indian mobile number"><textarea required name=address placeholder="Street, city and state"></textarea><input required name=pin pattern="[1-9][0-9]{5}" placeholder="PIN code"><button class=cta>Checkout</button></form><p id=statusText></p></dialog>
+<dialog id=panel aria-labelledby=panelTitle><div class=row><h2 id=panelTitle></h2><button onclick="this.closest('dialog').close()">Close ×</button></div><div id=content></div><p id=notice role=status></p></dialog>
+<script src=three-local.js></script><script src=fluid-cache.js></script><script src=fluid.js></script>
+<script src=app.js></script><script src=account.js></script></html>
+
+
+
