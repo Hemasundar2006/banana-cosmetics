@@ -138,7 +138,84 @@ details p{margin-top:0!important}
  .art span{top:9px;right:8px}
  #save{top:5px;right:5px}
 }
+:root{
+ --foil:linear-gradient(115deg,#d7911e,#ffdd77 28%,#fff3b8 48%,#f2ba42 76%,#ffdf86);
+ --champagne:linear-gradient(118deg,#e7a931,#ffe6a3 26%,#fff1c4 43%,#f6c65d 76%,#ffe39b);
+ --bronze:linear-gradient(115deg,#271301,#593004 48%,#291501)
+}
+header.dark,footer{background:var(--bronze);border-bottom:1px solid #f8cb7280}
+header nav,.tools{background:#281504e8;border:1px solid #ffebac8c}
+#bag,.cta,.art span{background:var(--foil);color:#281300;box-shadow:inset 0 1px 0 #fff9,0 5px 18px #5c350529}
+#next,#productPage,dialog{background:var(--champagne)}
+#next em,#next small,#productPage em,#productPage small{color:#683508}
+.grid p,.info p{color:#50300f}
+.art,.productImage{border:1px solid #fff7cf;box-shadow:0 9px 24px #79410822}
+.purchase .cta,.sunlit #shop,.grid .cta{color:#ffecb7;background:var(--bronze);border:1px solid #ffe69f}
+.sunlit .stage,.sunlit header:not(.dark){background:var(--champagne)}
+.sunlit header:not(.dark){background:linear-gradient(#cd8a2155,transparent)}
+.sunlit header:not(.dark) .logo,.sunlit header:not(.dark) sup,.sunlit .copy,.sunlit .copy p,.sunlit .copy small{color:#301704}
+.sunlit .copy em{color:#713508}
+.sunlit .stage:after{background:linear-gradient(transparent 79%,#31160099)}
+.controls button{background:#331c07a1;border-color:#ffdf94}
+.controls span{text-shadow:0 1px 4px #351900}
+footer .logo{color:#ffde83}
+@media(max-aspect-ratio:1/1){
+ .stage:after,.sunlit .stage:after{background:linear-gradient(#eebc58 7%,transparent 13%,transparent 48%,#ffdf91 61%,#ffedbc 79%,#e7aa3a)}
+ header:not(.dark) .logo,header:not(.dark) sup,.copy,.copy p,.copy small,.controls{color:#371d01}
+ .copy em{color:#713508}
+ #shop{background:var(--bronze);color:#ffecb7}
+ .controls span{text-shadow:none}
+ .controls button{color:#fff4c7}
+ .track{background:#77481550}
+ .track i{background:#5e3105}
+}
+/* Gold campaign */
+.sunlit header,.sunlit header.dark{color:#311902;background:linear-gradient(#ffe599e0,#ffdc7f00)}
+.sunlit header.dark{background:#ffdf87;border-color:#6d400c40}
+header nav,.tools{color:#301700;background:#fff3c363;border:1px solid #7c46084a;backdrop-filter:none}
+#register{color:#6a3300}
+#bag,.sunlit #shop,.purchase .cta,.grid .cta{background:#301704;color:#ffe6a0;border:0}
+.logo{letter-spacing:-.085em}
+.sunlit .stage:after{background:linear-gradient(transparent 82%,#401a0080)}
+.copy h1,#next h2,.info h1{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.087em;line-height:.94}
+.copy h1{font-size:min(7.1vw,12.7svh);margin:.24em 0 .29em}
+.copy em,#next em,.info em{font:italic 1.05em/.99 Georgia;letter-spacing:-.073em}
+.sunlit .copy em,#next em,#productPage em{color:#612908}
+.copy p{max-width:21em}
+.copy small,#next small{letter-spacing:.15em}
+.copy small:before,#next small:before{content:'✳';background:none;width:auto;height:auto;font:22px/1 Arial;margin-right:9px}
+#more,.back{text-decoration:underline;text-underline-offset:5px}
+.seal{position:absolute;top:22%;left:79%;width:clamp(92px,9.6vw,158px);height:auto;stroke:none;fill:#321907;filter:drop-shadow(0 5px 5px #54280229);pointer-events:none}
+.seal text{font:700 10.5px Arial;letter-spacing:1.5px}
+.art span{background:#ffde47;color:#321703;border:1px solid;border-radius:50%;padding:12px 10px;transform:rotate(10deg);box-shadow:2px 3px #391b06}
+.grid h3{font-family:Arial;font-weight:bold;letter-spacing:-.055em}
+#next,#productPage{background:radial-gradient(ellipse at 22% 29%,#fff0bc,transparent 58%),linear-gradient(130deg,#e7a12b,#ffd572 58%,#f1ac28)}
+footer{background:linear-gradient(112deg,#e49b20,#ffdb73 48%,#ffc341);border-top:1px solid #61380159}
+footer,footer .logo,footer sup,footer p,footer small,footer .row{color:#351900}
+footer .row{border-color:#63340844}
+@media(min-aspect-ratio:1/1){
+ .sunlit .stage:after{background:linear-gradient(90deg,#ffda80ed 0%,#ffda8094 27%,transparent 50%),linear-gradient(transparent 82%,#401a0066)}
+ .controls{color:#341905}
+ .controls span{text-shadow:none}
+ .controls button{background:#ffdf8f;color:#351900}
+ .track{background:#fff1bf99}
+ .track i{background:#4c2605}
+}
+@media(max-aspect-ratio:1/1){
+ .sunlit .stage:after{background:linear-gradient(#eebc58 7%,transparent 13%,transparent 48%,#ffdf91 61%,#ffedbc 79%,#e7aa3a)}
+ .copy h1{font-size:min(13.3vw,6.5svh);margin:.12em 0}
+ .seal{top:16%;left:auto;right:5%;width:min(19vw,10svh)}
+ .copy small:before{font-size:16px}
+ .copy p{max-width:26em}
+}
+@media(max-width:640px){
+ .art span{font-size:10px;padding:8px 6px}
+ .grid h3{font-size:clamp(15px,4.35vw,20px)}
+ .grid h3 span{font-size:14px}
+}
+@media(max-height:540px){.copy h1{font-size:9svh}}
 </style>
+<body class=sunlit>
 <header><a class=logo href="#top">banana<sup>✳</sup></a><nav><button data-time="1">Our story</button><button data-time="2">Formula</button><button data-time="5">Try the pump</button><a href="#next">Shop</a></nav><div class=tools>
 <button id=account aria-label="Sign in or register"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg><span>Sign in</span></button>
 <button id=register>Register</button>
@@ -146,11 +223,19 @@ details p{margin-top:0!important}
 <button id=bag title="Cart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><b id=bagCount>0</b></button></div></header>
 <main id=top><div class=stage>
 <canvas aria-label="The journey of Spiral Moisturizer"></canvas>
+<svg class=seal aria-hidden="true" viewBox="0 0 120 120">
+<defs><path id=sealType d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+<circle cx="60" cy="60" r="58" fill="#ffdf43" stroke="#341903" stroke-width="1.5"/>
+<text><textPath href="#sealType" textLength="269">BANANA INSPIRED ✳ BANANA INSPIRED ✳ </textPath></text>
+<g stroke="#351802" stroke-width="2.5" fill="#fff4b3"><path d="M30 78Q65 76 73 41L71 34 78 31 80 42C99 82 62 100 30 82Z"/><path fill="none" d="M35 81Q77 87 77 46M74 42L80 41"/></g>
+<path id="spark" d="M48 34Q49 46 60 47Q49 48 48 60Q47 48 36 47Q47 46 48 34"/>
+</svg>
 <div class=copy><small id=label></small><h1></h1><p id=detail></p><div class=actions><button class=cta id=shop>Add to bag</button><button id=more>Our story ↓</button></div></div>
 <button id=hot hidden aria-label="Press pump">↓</button>
 <div class=controls><span id=count></span><div class=track><i></i></div><span>07</span><button id=prev aria-label="Previous scene">↑</button><button id=forward aria-label="Next scene">↓</button></div>
 </div></main>
 <section id=next>
+<svg aria-hidden="true" style="float:right;width:10%;height:auto;transform:rotate(14deg)" viewBox="0 0 120 120"><use href="#spark" transform="translate(-109 -105) scale(3.5)" fill="#532600" stroke="none"/></svg>
 <small>Banana Cosmetics · Skincare</small><h2>The <em>collection.</em></h2>
 <div class=grid>
 <article><a class=product href="#spiral-moisturizer"><div class=art><img src="shop-spiral.png" alt="Yellow and white spiral gel cream in a clear pump bottle" loading=lazy decoding=async></div><h3>Spiral Moisturizer <span>↗</span></h3></a><button id=save aria-label="Save Spiral Moisturizer to wishlist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg></button>

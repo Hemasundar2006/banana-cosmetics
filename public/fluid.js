@@ -11,9 +11,9 @@ function makeCream(T){
  camera.position.z=1200
  const material=new T.ShaderMaterial({
  side:T.DoubleSide,
- vertexShader:`attribute float dye; varying float tone;varying vec3 N;
- void main(){tone=dye;N=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying float tone;varying vec3 N;
+ vertexShader:`attribute float dye; varying float tone;varying vec3 N;varying vec3 P;
+ void main(){P=position;tone=dye;N=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying float tone;varying vec3 N;varying vec3 P;uniform float dispensing;
  void main(){
   vec3 n=normalize(N);if(n.z<0.)n=-n;
   vec3 view=vec3(0.,0.,1.);
@@ -28,8 +28,21 @@ function makeCream(T){
   float glint=pow(max(0.,dot(r,normalize(vec3(-.46,.53,.69)))),65.);
   c+=vec3(1.,.94,.77)*(.31*rim+.44*strip+.49*bounce)+vec3(.88)*glint;
   c+=vec3(.08,.046,.014)*smoothstep(.62,.92,r.y);
+  if(dispensing>0.5){
+   float blend=smoothstep(-.21,.21,tone);
+   vec3 cream=mix(vec3(1.,.755,.175),vec3(1.,.963,.877),blend);
+   float h=P.y+673.+P.z*.24;
+   float occlusion=smoothstep(0.,13.,h);
+   float wrap=clamp(.47+.53*dot(n,normalize(vec3(-.55,.76,.36))),0.,1.);
+   c=cream*(vec3(.54,.42,.34)+.47*wrap+.048*n.z);
+   c+=vec3(.035,.058,.084)*wrap;
+   float softbox=exp(-pow((abs(r.y-.76)*6.),2.))*smoothstep(-.6,.25,r.z);
+   c+=vec3(.98,.93,.8)*(.14*strip+.18*softbox+.36*glint+.12*bounce+.065*rim);
+   c*=mix(vec3(.68,.52,.44),vec3(1.),occlusion);
+  }
   gl_FragColor=vec4(c,1.);
  }`
+ ,uniforms:{dispensing:{value:0}}
  })
  function grid(rows,cols){
   const geo=new T.BufferGeometry(),index=[]
@@ -129,7 +142,7 @@ function makeCream(T){
   if(pump){
    if(!chain){jet.mesh.visible=false;return}
    start=chain[0].y;end=chain.at(-1).y
-   const stop=673-57*Math.cbrt(render.dose(t))
+   const stop=673-43*Math.cbrt(render.dose(t))/(1+.55*palmSpread(t))
    if(start>=stop){jet.mesh.visible=false;return}
    const cut=chain.findIndex(p=>p.y>=stop)
    if(cut>0){chain.length=cut+1;chain[cut].y=stop}
@@ -152,11 +165,23 @@ function makeCream(T){
    const d=start+i*length/segments,p=sample(d),a=sample(d-.8),b=sample(d+.8)
    const tx=b.x-a.x,ty=b.y-a.y,tz=b.z-a.z,l=Math.hypot(tx,ty)||1
    const nx=ty/l,ny=-tx/l,sl=Math.hypot(l,tz)
-   const width=pump?22/Math.sqrt(Math.max(.87,Math.min(1.85,p.stretch))):36-15*smooth((d-arc+400)/380)+4*Math.sin(d/127)
+   const v=(d-start)/length
+   const landing=pump?render.dose(t):0
+   const pinch=pump?smooth((t-5.43)/.11):0
+   const width=pump?(19-6*v+6*v**5*landing)*(1-.82*pinch*(1-v)**1.6):36-15*smooth((d-arc+400)/380)+4*Math.sin(d/127)
+   if(pump){
+    const buckle=landing*v**2
+    p.x+=buckle*(12*Math.sin(17*t-4*v)+6*pinch)
+    p.z+=buckle*8*Math.cos(17*t-4*v)
+    // Fold the detached tail down over the pooled ribbon.
+    const bend=smooth((t-5.55)/.14)*(1-v)
+    p.x+=Math.min(40,length*.55)*bend
+    p.y+=length*.72*bend
+   }
    const tip=clamp((end-d)/width)
    const tail=start>0&&(!pump||t>5.5)?clamp((d-start)/width):1
    const rad=width*Math.sqrt(tip*(2-tip)*tail*(2-tail))
-   const twist=pump?1.57+.69*Math.sin((d-start)/73-(t-5)*5):d/102-t*4
+   const twist=pump?1.7+.67*Math.sin((d-299)/69-(t-5)*9):d/102-t*4
    for(let k=0;k<28;k++){
     const q=k*tau/28,angle=q+twist
     const r=rad*(1-.048*Math.cos(2*q))
@@ -189,18 +214,20 @@ function makeCream(T){
   if(!dose||previous===Math.min(t,6))return
   previous=Math.min(t,6)
   const size=Math.cbrt(dose)
-  const sx=1+.38*settle,sz=1+.14*settle
+  const sx=1+.32*settle,sz=1+.16*settle
+  const release=smooth((t-5.59)/.14)
   for(let i=0;i<=48;i++){
    const u=i/48
    for(let k=0;k<48;k++){
-    const a=k*tau/48,phase=a-u*11.8+dose*2.8+.46*Math.sin(2*a+u*4)*settle
-    const ripple=1+(.095-.064*settle)*Math.cos(phase)+settle*.024*Math.sin(3*a+.4)
-    const r=size*77*Math.pow(1-u,.63-.16*settle)*Math.min(1,Math.sqrt(10*u))*ripple
+    const a=k*tau/48,phase=a-u*9.6+dose*.94+.52*Math.sin(2*a+u*3)+.84
+    const fold=Math.sin(phase)
+    const ripple=1+.083*Math.cos(phase)+.049*Math.sin(3*a+.4)-.06*Math.exp(-fold*fold*13)
+    const r=size*58*Math.pow(1-u,.51)*Math.sqrt(1-(1-smooth(u/.18))**2)*ripple
     const z=r*sz*Math.sin(a),id=i*48+k
-    const peak=15-7*settle
-    const height=(94-10*settle)*u*size/(sx*sz)
-    dollop.pos.setXYZ(id,858+r*sx*Math.cos(a)+size*(peak*u**5-15*settle*Math.sin(u*3.14)),-673+height-z*.18,z+18)
-    dollop.tone.setX(id,Math.sin(phase+.35+settle*.25)+settle*.13)
+    const height=size*(68*u+release*9*u**8+4*Math.sin(Math.PI*u)*Math.cos(phase))/(sx*sz)-size*6*(1-u)**3
+    const curl=release*17*u**6-7*Math.sin(u*Math.PI)
+    dollop.pos.setXYZ(id,858+r*sx*Math.cos(a)+size*curl,-673+height-z*.24,z)
+    dollop.tone.setX(id,fold+.17+.25*Math.cos(2*a+u*5))
    }
   }
   dollop.finish()
@@ -210,6 +237,7 @@ function makeCream(T){
  function render(mode,t,head,tail){
   if(gl.isContextLost())return false
   const isPump=mode==='pump'
+  material.uniforms.dispensing.value=isPump?1:0
   const f=clamp((t-2.92)/.86)
   const staticTank=!isPump&&f===1
   if(staticTank&&full){

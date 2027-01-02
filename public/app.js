@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s)
 const shots=[
- ['hero-ancient-spiral.png','Banana Cosmetics · Kolkata','Spiral','Moisturizer','A banana-inspired gel cream with a yellow and white twist.',.65],
+ ['hero-ancient-spiral.png','Banana Cosmetics · Kolkata','Spiral','Moisturizer','Two colours, one silky gel cream. The scent of ripe banana in every swirl.',.65],
  ['scene-02-ancient-formula.png','The ancient ritual','A royal','beauty secret.','Our story begins with tales of queens who used ripe banana pulp as a face mask.',.69],
- [null,'The secret formula','Two colours.','One formula.','The soft texture and scent of ripe banana inspired our swirl of yellow and white.',.63],
+ ['gold-backdrop.png','The secret formula','Two colours.','One formula.','The soft texture and scent of ripe banana inspired our swirl of yellow and white.',.63],
  ['empty.png','The pour','Turn by','turn.','Follow the two ribbons as they wind into the bottle.',.667],
  ['scene-04-product-reveal.png','The spiral','A ritual,','bottled.','The clear bottle lets you see every turn of the spiral.',.667],
  ['press.png','The pump','One gentle','press.','Tap the pump or keep scrolling to see both colours flow together.',.63],
@@ -11,7 +11,7 @@ const shots=[
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=x=>Math.max(0,Math.min(1,x))
 function smooth(x){x=clamp(x);return x*x*(3-2*x)}
-const images=shots.map(([src],i)=>{let im=new Image();im.onload=request;if(i!==2)im.src=src;return im})
+const images=shots.map(([src])=>{let im=new Image();im.onload=request;im.src=src;return im})
 // All compositing coordinates refer to the original campaign artboard.
 const W=1672,H=941
 function imageAt(i,y=0){ctx.drawImage(images[i],0,y,W,H)}
@@ -62,7 +62,7 @@ function setPainting(){
  b.width=W;b.height=shelf+H
  const c=b.getContext('2d')
  const dark=c.createLinearGradient(0,956,0,shelf)
- dark.addColorStop(0,'#130a03');dark.addColorStop(.54,'#231306');dark.addColorStop(1,'#130903')
+ dark.addColorStop(0,'#130a03');dark.addColorStop(.54,'#ad5900');dark.addColorStop(1,'#130903')
  c.fillStyle=dark;c.fillRect(0,0,W,b.height)
  const light=c.createRadialGradient(1090,1270,20,1090,1240,461)
  light.addColorStop(0,'#9d57088c');light.addColorStop(1,'#69350000')
@@ -83,6 +83,26 @@ function setPainting(){
   c.fillStyle='rgba(255,204,108,'+(.12+.28*Math.sin(i)**2)+')'
   c.beginPath();c.arc(x,y,.4+1.4*Math.sin(i*37)**6,0,7);c.fill()
  }
+ // Light the set once, before adding the moving cream, pump and hand.
+ c.globalCompositeOperation='screen'
+ const wash=c.createLinearGradient(0,0,W,0)
+ for(const [at,color] of [[0,'#ffc448'],[.27,'#ffdc87'],[.42,'#f6ac31'],[.62,'#a34e04'],[.81,'#c8800e'],[1,'#f5aa2a']])wash.addColorStop(at,color)
+ c.fillStyle=wash;c.fillRect(0,0,W,b.height)
+ c.globalCompositeOperation='source-over'
+ // Feather the original stone, fruit and brass back into the lit scene.
+ const ritual=document.createElement('canvas')
+ ritual.width=W;ritual.height=H
+ const rc=ritual.getContext('2d')
+ rc.drawImage(images[1],0,0,W,H)
+ rc.globalCompositeOperation='destination-in'
+ const mask=rc.createRadialGradient(1210,550,150,1210,550,600)
+ mask.addColorStop(0,'#000d');mask.addColorStop(.74,'#0008');mask.addColorStop(1,'#0000')
+ rc.fillStyle=mask;rc.fillRect(0,0,W,H)
+ rc.fillStyle=edge;rc.globalCompositeOperation='destination-out';rc.fillRect(0,822,W,134)
+ c.drawImage(ritual,0,0)
+ const beam=c.createLinearGradient(0,0,530,0)
+ beam.addColorStop(0,'#f7bd51');beam.addColorStop(1,'#f7bd5100')
+ c.fillStyle=beam;c.fillRect(0,0,530,b.height)
  backdrop=b;return b
 }
 const guide=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -240,7 +260,35 @@ function journey(t,w,h,mobile){
 }
 // The bottle and its ledge are a foreground plane. Move the lens
 // past them while the bowl stays anchored to the rear plane.
-const ledge=new Path2D('M919 82 Q1012 25 1123 35 Q1146 36 1144 48 L1144 76 L1119 80 L1119 108 L1125 112 L1125 137 L1140 142 L1140 218 Q1200 222 1201 242 L1204 774 Q1203 798 1160 799 L1160 806 L1203 809 L1203 865 L974 865 L974 809 L1020 803 Q973 801 973 777 L973 242 Q974 222 1030 218 L1030 142 L1045 136 L1045 112 L1050 108 L1050 82 Q986 83 928 103 Z M541 945 L572 812 Q577 772 974 748 L1203 741 Q1450 705 1573 750 L1635 946Z')
+const ledge=new Path2D('M919 82 Q1012 25 1123 35 Q1146 36 1144 48 L1144 76 L1119 80 L1119 108 L1125 112 L1125 137 L1140 142 L1140 218 Q1200 222 1201 242 L1204 774 Q1203 798 1160 799 L1160 806 L1203 809 L1203 865 L974 865 L974 809 L1020 803 Q973 801 973 777 L973 242 Q974 222 1030 218 L1030 142 L1045 136 L1045 112 L1050 108 L1050 82 Q986 83 928 103 Z M541 945 L572 812 Q577 772 974 748 L1203 741 Q1450 736 1573 773 L1635 946Z')
+function goldenLight(p){
+ if(p>=.86)return
+ ctx.save()
+ ctx.globalAlpha=1-smooth((p-.16)/.7)
+ const zoom=1+.18*p
+ ctx.translate(1087,450);ctx.scale(zoom,zoom);ctx.translate(-1087,-450)
+ if(images[2].naturalWidth)imageAt(2)
+ else{ctx.fillStyle='#f9d585';ctx.fillRect(0,0,W,H)}
+ // Two highlights track the pump as the camera moves past the bottle.
+ const x=1087-620*p,y=448+80*p
+ ctx.translate(x,y)
+ for(const r of [330,340]){
+  ctx.rotate(p*.65)
+  const sheen=ctx.createLinearGradient(-r,-r,r,r)
+  sheen.addColorStop(0,'#fff2');sheen.addColorStop(.27,'#fffde8')
+  sheen.addColorStop(.6,'#b874151a');sheen.addColorStop(1,'#fffad3')
+  ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI)
+  ctx.strokeStyle=sheen;ctx.lineWidth=r===330?2:1;ctx.stroke()
+  const a=r===330?3.72:5.68
+  ctx.save();ctx.translate(r*Math.cos(a),r*Math.sin(a))
+  const glow=ctx.createRadialGradient(0,0,0,0,0,45)
+  glow.addColorStop(0,'#fff');glow.addColorStop(1,'#fff2a500')
+  ctx.fillStyle=glow;ctx.fillRect(-45,-45,90,90)
+  ctx.fillStyle='#fff';ctx.fill(new Path2D('M0 -26 Q1 0 18 0 Q1 1 0 26 Q-1 1 -18 0 Q-1 0 0 -26'))
+  ctx.restore()
+ }
+ ctx.restore()
+}
 function opening(t){
  const p=smooth((t-.04)/.9)
  // Perspective projection of two planes at different distances.
@@ -248,13 +296,12 @@ function opening(t){
  ctx.save()
  ctx.translate(1150,590);ctx.scale(rear,rear);ctx.translate(-1150+410*(1-p),-590)
  const shade=ctx.createLinearGradient(-520,0,0,0)
-  shade.addColorStop(0,'#100905');shade.addColorStop(1,'#251404')
+  shade.addColorStop(0,'#ffda77');shade.addColorStop(1,'#f7bd51')
   ctx.fillStyle=shade;ctx.fillRect(-550,0,552,H)
- imageAt(1)
- const veil=ctx.createLinearGradient(0,0,350,0)
- veil.addColorStop(0,'#251404');veil.addColorStop(1,'#25140400')
- ctx.fillStyle=veil;ctx.fillRect(0,0,350,H)
+ if(p>.16&&images[1].naturalWidth&&images[3].naturalWidth)ctx.drawImage(setPainting(),0,0,W,H,0,0,W,H)
+ else if(p>.16&&images[1].naturalWidth)imageAt(1)
  ctx.restore()
+ goldenLight(p)
  if(p<.96){
   ctx.save();ctx.translate(1087-1240*p*lens,801+180*p)
   ctx.scale(lens,lens);ctx.translate(-1087,-801)
@@ -263,7 +310,7 @@ function opening(t){
 }
 const collar=new Path2D('M1225 290H1300V431Q1369 432 1369 444V486Q1418 488 1417 500V681Q1260 694 1104 681V500Q1106 485 1154 485V445Q1155 432 1225 431Z')
 const actuator=new Path2D('M828 248Q827 241 844 235Q1007 163 1210 181L1370 189Q1400 189 1399 207V248Q1399 261 1312 262V298Q1265 304 1214 298V271Q1045 234 896 280V296Q871 306 841 298L839 271Z')
-const finger=new Path2D('M1167 123Q1160 113 1178 109Q1220 93 1271 89L1558 0H1672V149Q1625 149 1587 153L1390 183Q1377 190 1360 188L1194 182Q1170 180 1163 153Q1158 134 1167 123Z')
+const finger=new Path2D('M1167 123Q1160 113 1178 109Q1220 93 1271 89L1558 5H1672V149Q1625 149 1587 153L1390 183Q1377 190 1360 188L1194 182Q1170 180 1163 153Q1158 134 1167 123Z')
 function piece(path){
  ctx.save();ctx.clip(path);imageAt(5);ctx.restore()
 }
@@ -300,11 +347,11 @@ function pump(t){
  }
  if(t<=5)return
  const dose=fluid?.dose(t)??smooth((t-5.31)/.4)
- const spread=palmSpread(t),width=Math.cbrt(dose)*(1+.38*spread),depth=1+.14*spread
+ const spread=palmSpread(t),width=Math.cbrt(dose)*(1+.32*spread),depth=1+.16*spread
  if(dose){
-  ctx.save();ctx.translate(x+4,y+2);ctx.scale(width,Math.cbrt(dose)*depth*.28)
+  ctx.save();ctx.translate(x+2,y+1);ctx.scale(width,Math.cbrt(dose)*depth*.23)
   const shadow=ctx.createRadialGradient(0,0,2,0,0,106)
-  shadow.addColorStop(0,'#5a2108db');shadow.addColorStop(1,'#64200400')
+  shadow.addColorStop(0,'#542008e0');shadow.addColorStop(.43,'#74300699');shadow.addColorStop(.64,'#75350628');shadow.addColorStop(1,'#64200400')
   ctx.fillStyle=shadow;ctx.fillRect(-107,-107,214,214);ctx.restore()
  }
  if(fluid?.('pump',t))return
@@ -324,8 +371,8 @@ function draw(t){
  const w=canvas.clientWidth,h=canvas.clientHeight
  const mobile=w/h<1.3
  const idx=stops.findIndex((s,i)=>i===6||t<[.53,1.55,2.47,3.85,4.58,5.76][i])
- const intro=images[0].naturalWidth&&images[1].naturalWidth
- const ready=intro&&images[3].naturalWidth&&images[4].naturalWidth
+ const intro=images[0].naturalWidth&&(images[1].naturalWidth||t<.24)
+ const ready=intro&&images[1].naturalWidth&&images[3].naturalWidth&&images[4].naturalWidth
  if(t>=1&&ready){
   ctx.save();ctx.scale(canvas.width/w,canvas.height/h);journey(t,w,h,mobile);ctx.restore()
  }else{
@@ -340,6 +387,9 @@ function draw(t){
   else imageAt(i)
   ctx.restore()
  }
+ const seal=$('.seal')
+ seal.style.opacity=1-smooth(t/.28)
+ seal.style.transform='rotate('+(10-80*Math.min(t,.3))+'deg)'
  const hide=mobile||motion.matches?0:smooth((t-.28)/.1)-smooth((t-.57)/.09)
  $('.copy').style.opacity=1-hide
  $('.copy').inert=hide>.9
